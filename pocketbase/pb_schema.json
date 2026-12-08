@@ -1,0 +1,249 @@
+[
+  {
+    "id": "pbc_cat0000001",
+    "name": "categories",
+    "type": "base",
+    "system": false,
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "updateRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "presentable": true
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "required": true,
+        "presentable": false
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "required": false,
+        "presentable": false
+      },
+      {
+        "name": "image",
+        "type": "file",
+        "required": false,
+        "maxSelect": 1,
+        "maxSize": 5242880,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/avif",
+          "image/svg+xml"
+        ],
+        "thumbs": ["400x300", "800x600"]
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_categories_slug ON categories (slug)"
+    ]
+  },
+  {
+    "id": "pbc_prod000001",
+    "name": "products",
+    "type": "base",
+    "system": false,
+    "listRule": "is_active = true || (@request.auth.id != \"\" && @request.auth.role = \"admin\")",
+    "viewRule": "is_active = true || (@request.auth.id != \"\" && @request.auth.role = \"admin\")",
+    "createRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "updateRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "presentable": true
+      },
+      {
+        "name": "slug",
+        "type": "text",
+        "required": true,
+        "presentable": false
+      },
+      {
+        "name": "category",
+        "type": "relation",
+        "required": true,
+        "collectionId": "pbc_cat0000001",
+        "cascadeDelete": false,
+        "minSelect": 0,
+        "maxSelect": 1
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true,
+        "min": 0
+      },
+      {
+        "name": "description",
+        "type": "editor",
+        "required": false
+      },
+      {
+        "name": "material",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "dimensions",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "main_image",
+        "type": "file",
+        "required": false,
+        "maxSelect": 1,
+        "maxSize": 5242880,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/avif",
+          "image/svg+xml"
+        ],
+        "thumbs": ["400x300", "800x600"]
+      },
+      {
+        "name": "gallery",
+        "type": "file",
+        "required": false,
+        "maxSelect": 10,
+        "maxSize": 5242880,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/avif",
+          "image/svg+xml"
+        ],
+        "thumbs": ["300x300", "800x600"]
+      },
+      {
+        "name": "is_active",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "is_featured",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_products_slug ON products (slug)"
+    ]
+  },
+  {
+    "id": "pbc_sett000001",
+    "name": "settings",
+    "type": "base",
+    "system": false,
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "updateRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "deleteRule": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+    "fields": [
+      {
+        "name": "site_name",
+        "type": "text",
+        "required": true,
+        "presentable": true
+      },
+      {
+        "name": "logo",
+        "type": "file",
+        "required": false,
+        "maxSelect": 1,
+        "maxSize": 2097152,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/avif",
+          "image/svg+xml"
+        ],
+        "thumbs": ["200x200"]
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "whatsapp",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "required": false
+      },
+      {
+        "name": "address",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "instagram",
+        "type": "text",
+        "required": false
+      },
+      {
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ]
+  }
+]
